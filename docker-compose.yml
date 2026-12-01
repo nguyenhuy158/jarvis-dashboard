@@ -1,6 +1,9 @@
 services:
   backend:
-    build: ./backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: jarvis-backend:local
     container_name: jarvis-backend
     restart: unless-stopped
     env_file: .env
@@ -17,8 +20,10 @@ services:
   frontend:
     build:
       context: ./frontend
+      dockerfile: Dockerfile
       args:
-        BACKEND_URL: http://backend:8002
+        - BACKEND_URL=http://backend:8002
+    image: jarvis-frontend:local
     container_name: jarvis-frontend
     restart: unless-stopped
     depends_on:
